@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 
 const directoryPath = path.join(__dirname, '..', 'static', 'panorama', 'images', 'econ', 'default_generated');
-const outputPath = path.join(__dirname, '..', 'static', 'default_generated.json');
+const outputPath = path.join(__dirname, '..', 'public', 'api', 'default_generated.json');
 
 try {
     // Load existing content from JSON file

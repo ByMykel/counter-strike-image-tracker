@@ -4,7 +4,7 @@ const { execSync } = require('child_process');
 
 const RAW_GITHUB_BASE = 'https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/';
 const ECON_DIR = path.join(__dirname, '..', 'static', 'panorama', 'images', 'econ');
-const IMAGES_JSON_PATH = path.join(__dirname, '..', 'static', 'images.json');
+const IMAGES_JSON_PATH = path.join(__dirname, '..', 'public', 'api', 'images.json');
 const REPO_ROOT = path.join(__dirname, '..');
 
 function getAllImageFiles(dir, fileList = []) {

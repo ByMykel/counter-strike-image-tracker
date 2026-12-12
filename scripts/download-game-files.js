@@ -10,7 +10,7 @@ const path = require("path");
 
 const appId = 730;
 const depotId = 2347770;
-const dir = path.join(__dirname, "..", "static");
+const dir = path.join(__dirname, "..", "data");
 const temp = path.join(__dirname, "..", "temp");
 const manifestIdFile = "manifestId.txt";
 

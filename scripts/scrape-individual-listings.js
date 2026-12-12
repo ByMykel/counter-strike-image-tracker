@@ -24,7 +24,7 @@ if (REFETCH_ALL && NON_CDN_ONLY) {
 }
 
 const CONFIG = {
-	STATIC_DIR: path.join(__dirname, "..", "static"),
+	OUTPUT_DIR: path.join(__dirname, "..", "public", "api"),
 	ITEMS_API_BASE_URL: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en",
 	ACTIONS_URL: "https://steamcommunity.com/market/actions",
 	ACTIONS_HEADERS: { "x-valve-action-type": "queryAction" },
@@ -39,8 +39,8 @@ const CONFIG = {
 };
 
 function ensureStaticDir() {
-	if (!fs.existsSync(CONFIG.STATIC_DIR)) {
-		fs.mkdirSync(CONFIG.STATIC_DIR);
+	if (!fs.existsSync(CONFIG.OUTPUT_DIR)) {
+		fs.mkdirSync(CONFIG.OUTPUT_DIR);
 	}
 }
 
@@ -48,7 +48,7 @@ class CDNImageScraper {
 	constructor({ refetchAll = false, nonCdnOnly = false, query = '', type = '' } = {}) {
 		this.startTime = Date.now();
 		this.existingImageUrls = {};
-		this.outputPath = path.join(CONFIG.STATIC_DIR, CONFIG.OUTPUT_FILE);
+		this.outputPath = path.join(CONFIG.OUTPUT_DIR, CONFIG.OUTPUT_FILE);
 		this.refetchAll = refetchAll;
 		this.nonCdnOnly = nonCdnOnly;
 		this.query = query.toLowerCase();

@@ -2,7 +2,7 @@
 
 > A JSON file with all the Counter-Strike 2 item images.
 
-- File: https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/images.json
+- File: https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/public/api/images.json
 - Docs: https://bymykel.github.io/counter-strike-image-tracker/
 - Source: https://github.com/ByMykel/counter-strike-image-tracker
 
@@ -11,7 +11,7 @@ The file is around 9 MB, so cache it instead of fetching it on every request.
 ## Usage
 
 ```js
-const res = await fetch("https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/images.json");
+const res = await fetch("https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/public/api/images.json");
 const images = await res.json();
 
 const url = images["econ/stickers/cologne2014/titan_holo"];
@@ -20,7 +20,7 @@ const url = images["econ/stickers/cologne2014/titan_holo"];
 ```python
 import requests
 
-images = requests.get("https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/images.json").json()
+images = requests.get("https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/public/api/images.json").json()
 
 url = images["econ/stickers/cologne2014/titan_holo"]
 ```

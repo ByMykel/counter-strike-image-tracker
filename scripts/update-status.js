@@ -4,7 +4,7 @@ const path = require('path');
 const { isRawGitHubUrl, isCommunityCdnUrl } = require('./utils');
 
 const ROOT = path.join(__dirname, '..');
-const OUTPUT_PATH = path.join(ROOT, 'docs', 'status-data.js');
+const OUTPUT_PATH = path.join(ROOT, 'public', 'docs', 'status-data.js');
 const PREFIX = 'window.STATUS = ';
 const RAW_BASE = 'https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/';
 
@@ -34,12 +34,12 @@ function readPrevious() {
 }
 
 function buildStatus() {
-    const images = JSON.parse(fs.readFileSync(path.join(ROOT, 'static', 'images.json'), 'utf8'));
+    const images = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'api', 'images.json'), 'utf8'));
     const previous = readPrevious();
-    const manifestId = fs.readFileSync(path.join(ROOT, 'static', 'manifestId.txt'), 'utf8').trim();
+    const manifestId = fs.readFileSync(path.join(ROOT, 'data', 'manifestId.txt'), 'utf8').trim();
 
     let manifestDate = today();
-    if (!previous) manifestDate = git('log', '-1', '--format=%cs', '--', 'static/manifestId.txt');
+    if (!previous) manifestDate = git('log', '-1', '--format=%cs', '--', 'data/manifestId.txt');
     else if (previous.manifestId === manifestId) manifestDate = previous.manifestDate;
 
     const urlsByCategory = {};

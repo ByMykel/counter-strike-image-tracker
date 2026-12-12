@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const IMAGES_JSON_PATH = path.join(__dirname, '..', 'static', 'images.json');
+const IMAGES_JSON_PATH = path.join(__dirname, '..', 'public', 'api', 'images.json');
 const GITIGNORE_PATH = path.join(__dirname, '..', '.gitignore');
 
 function isRawGitHubUrl(url) {

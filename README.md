@@ -13,11 +13,11 @@ A JSON file with all the Counter-Strike 2 item images.
 ## Get the file
 
 ```
-https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/images.json
+https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/public/api/images.json
 ```
 
 ```js
-const res = await fetch("https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/images.json");
+const res = await fetch("https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/public/api/images.json");
 const images = await res.json();
 
 const url = images["econ/stickers/cologne2014/titan_holo"];
@@ -26,7 +26,7 @@ const url = images["econ/stickers/cologne2014/titan_holo"];
 ```python
 import requests
 
-images = requests.get("https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/images.json").json()
+images = requests.get("https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/public/api/images.json").json()
 
 url = images["econ/stickers/cologne2014/titan_holo"]
 ```

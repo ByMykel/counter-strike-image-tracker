@@ -69,12 +69,12 @@
                 </div>
 
                 <h2 id="get-the-file">Get the file</h2>
-                <div class="code-block"><div class="code-head"><div class="code-tabs" role="tablist" aria-label="Get the file"><button type="button" role="tab" id="get-t0" aria-controls="get-p0" aria-selected="true">URL</button><button type="button" role="tab" id="get-t1" aria-controls="get-p1" aria-selected="false" tabindex="-1">JavaScript</button><button type="button" role="tab" id="get-t2" aria-controls="get-p2" aria-selected="false" tabindex="-1">Python</button></div><button type="button" class="copy" aria-label="Copy code"></button></div><pre id="get-p0" role="tabpanel" aria-labelledby="get-t0"><code>https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/images.json</code></pre><pre id="get-p1" role="tabpanel" aria-labelledby="get-t1" hidden><code>const res = await fetch("https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/images.json");
+                <div class="code-block"><div class="code-head"><div class="code-tabs" role="tablist" aria-label="Get the file"><button type="button" role="tab" id="get-t0" aria-controls="get-p0" aria-selected="true">URL</button><button type="button" role="tab" id="get-t1" aria-controls="get-p1" aria-selected="false" tabindex="-1">JavaScript</button><button type="button" role="tab" id="get-t2" aria-controls="get-p2" aria-selected="false" tabindex="-1">Python</button></div><button type="button" class="copy" aria-label="Copy code"></button></div><pre id="get-p0" role="tabpanel" aria-labelledby="get-t0"><code>https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/public/api/images.json</code></pre><pre id="get-p1" role="tabpanel" aria-labelledby="get-t1" hidden><code>const res = await fetch("https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/public/api/images.json");
 const images = await res.json();
 
 const url = images["econ/stickers/cologne2014/titan_holo"];</code></pre><pre id="get-p2" role="tabpanel" aria-labelledby="get-t2" hidden><code>import requests
 
-images = requests.get("https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/images.json").json()
+images = requests.get("https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/public/api/images.json").json()
 
 url = images["econ/stickers/cologne2014/titan_holo"]</code></pre></div>
                 <p>The file is around 9 MB, so cache it instead of fetching it on every request.</p>

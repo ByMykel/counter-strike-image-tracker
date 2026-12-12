@@ -57,7 +57,7 @@ jobs:
         id: manifestId
         uses: juliangruber/read-file-action@v1
         with:
-          path: ./static/manifestId.txt
+          path: ./data/manifestId.txt
       - name: Commit & push changes
         uses: stefanzweifel/git-auto-commit-action@v7
         with:

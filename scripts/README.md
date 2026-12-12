@@ -1,6 +1,6 @@
 # Scripts
 
-Scripts for tracking and collecting Counter-Strike 2 item images. They populate `static/images.json`, which maps `image_inventory` paths to image URLs.
+Scripts for tracking and collecting Counter-Strike 2 item images. They populate `public/api/images.json`, which maps `image_inventory` paths to image URLs.
 
 ## Image URL types
 
@@ -43,7 +43,7 @@ Manual (run locally, ~2x per year):
 
 ## download-game-files.js
 
-Downloads Counter-Strike 2 VPK game files from Steam using [steam-user](https://github.com/DoctorMcKay/node-steam-user). Only downloads archives that have changed since the last run (tracked via `static/fileSha.json`).
+Downloads Counter-Strike 2 VPK game files from Steam using [steam-user](https://github.com/DoctorMcKay/node-steam-user). Only downloads archives that have changed since the last run (tracked via `data/fileSha.json`).
 
 ```bash
 node scripts/download-game-files.js <username> <password> [--recheck|--force]
@@ -58,18 +58,18 @@ node scripts/download-game-files.js <username> <password> [--recheck|--force]
 - `--force` — re-download all archives regardless of manifest ID or SHA differences
 
 **Key features:**
-- Compares the latest depot manifest ID against `static/manifestId.txt` to skip unnecessary downloads
+- Compares the latest depot manifest ID against `data/manifestId.txt` to skip unnecessary downloads
 - Downloads `pak01_dir.vpk` and only the changed `pak01_XXX.vpk` archives
 - Retries failed downloads with exponential backoff (up to 3 attempts)
 - Outputs files to `temp/` for subsequent decompilation
 
-**Output files:** `temp/pak01_*.vpk`, `static/manifestId.txt`, `static/fileSha.json`
+**Output files:** `temp/pak01_*.vpk`, `data/manifestId.txt`, `data/fileSha.json`
 
 ---
 
 ## list-default-generated.js
 
-Records filenames from `static/panorama/images/econ/default_generated/` into `static/default_generated.json`. Merges with existing entries and deduplicates.
+Records filenames from `static/panorama/images/econ/default_generated/` into `public/api/default_generated.json`. Merges with existing entries and deduplicates.
 
 ```bash
 node scripts/list-default-generated.js
@@ -77,7 +77,7 @@ node scripts/list-default-generated.js
 
 No flags. Runs without arguments.
 
-**Output file:** `static/default_generated.json`
+**Output file:** `public/api/default_generated.json`
 
 ---
 
@@ -96,13 +96,13 @@ No flags. Runs without arguments.
 - Adds entries for new files and fills in URLs for existing entries with `null` values
 - Assigns raw GitHub URLs so images are immediately accessible
 
-**Output file:** `static/images.json`
+**Output file:** `public/api/images.json`
 
 ---
 
 ## resolve-cdn-urls.js
 
-For each unresolved entry (raw GitHub URL) in `static/images.json`, checks if the image is available on the static CDN by computing the local file's SHA1 hash, constructing the URL, and verifying it exists with a HEAD request.
+For each unresolved entry (raw GitHub URL) in `public/api/images.json`, checks if the image is available on the static CDN by computing the local file's SHA1 hash, constructing the URL, and verifying it exists with a HEAD request.
 
 ```bash
 node scripts/resolve-cdn-urls.js
@@ -114,7 +114,7 @@ No flags. Runs without arguments.
 - Processes 5 concurrent requests at a time
 - Processes entries with raw GitHub URLs or `null` values
 
-**Output file:** `static/images.json` (upgrades to static CDN URLs)
+**Output file:** `public/api/images.json` (upgrades to static CDN URLs)
 
 ---
 
@@ -151,7 +151,7 @@ node scripts/scrape-market-search.js [username] [password] [--all|--non-cdn] [--
 rare items (a Major sticker nobody has listed yet) are invisible until someone lists one — the same
 limitation applies to their individual listing pages.
 
-**Output file:** `static/images.json`
+**Output file:** `public/api/images.json`
 
 ---
 
@@ -188,7 +188,7 @@ node scripts/scrape-individual-listings.js [username] [password] [--all | --non-
 - Graceful shutdown on SIGINT/SIGTERM
 - Phase/doppler items are skipped
 
-**Output file:** `static/images.json`
+**Output file:** `public/api/images.json`
 
 ---
 
@@ -222,4 +222,4 @@ node scripts/update-status.js
 
 No flags. Runs without arguments.
 
-**Output file:** `docs/status-data.js`
+**Output file:** `public/docs/status-data.js`
