@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>Quick start · Counter-Strike Image Tracker</title>
+        <meta name="description" content="A JSON file with all the Counter-Strike 2 item images." />
+        <link rel="icon" href="favicon.ico" sizes="48x48" />
+        <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://bymykel.github.io/counter-strike-image-tracker/" />
+        <meta property="og:title" content="Counter-Strike Image Tracker" />
+        <meta property="og:description" content="A JSON file with all the Counter-Strike 2 item images." />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="Counter-Strike Image Tracker" />
+        <meta name="twitter:description" content="A JSON file with all the Counter-Strike 2 item images." />
+
+        <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+
+        <link rel="stylesheet" href="style.css" />
+    </head>
+
+    <body>
+        <a class="skip" href="#content">Skip to content</a>
+
+        <header class="topbar">
+            <button type="button" class="copy" id="nav-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+                <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+            </button>
+        </header>
+        <div class="scrim" id="scrim"></div>
+
+        <div class="layout">
+            <aside class="sidebar" id="sidebar">
+
+                <nav aria-label="Documentation">
+                    <div class="nav-group">
+                        <p class="nav-title">Overview</p>
+                        <ul>
+                            <li><a class="nav-link" href="index.html" aria-current="page"><span>Quick start</span></a></li>
+                            <li><a class="nav-link" href="status.html"><span>Status</span><span class="nav-count" data-stat="coverage"></span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-group">
+                        <p class="nav-title">Other files</p>
+                        <ul>
+                            <li><a class="nav-link" href="highlights.html"><span>Highlight thumbnails</span><span class="nav-count" data-stat="highlights"></span></a></li>
+                            <li><a class="nav-link" href="pet-renders.html"><span>Pet renders</span><span class="nav-count" data-stat="pets"></span></a></li>
+                        </ul>
+                    </div>
+                    <hr class="nav-sep" />
+                    <ul class="nav-extra">
+                        <li><a class="nav-link" href="https://github.com/ByMykel/counter-strike-image-tracker" target="_blank" rel="noopener"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.67 0 8.2c0 3.63 2.29 6.7 5.47 7.78.4.07.55-.17.55-.39 0-.19-.01-.84-.01-1.53-2.01.38-2.53-.5-2.69-.96-.09-.24-.48-.96-.82-1.16-.28-.15-.68-.53-.01-.54.63-.01 1.08.59 1.23.84.72 1.24 1.87.89 2.33.68.07-.53.28-.89.51-1.1-1.78-.2-3.64-.91-3.64-4.05 0-.89.31-1.63.82-2.2-.08-.21-.36-1.05.08-2.17 0 0 .67-.22 2.2.84.64-.18 1.32-.28 2-.28.68 0 1.36.09 2 .28 1.53-1.07 2.2-.84 2.2-.84.44 1.13.16 1.97.08 2.17.51.57.82 1.3.82 2.2 0 3.15-1.87 3.84-3.65 4.05.29.26.54.75.54 1.52 0 1.1-.01 1.98-.01 2.26 0 .22.15.47.55.39C13.71 14.9 16 11.82 16 8.2 16 3.67 12.42 0 8 0"/></svg>GitHub</span></a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <main id="content">
+                <h1>Quick start</h1>
+                <p class="subtitle">A JSON file with all the Counter-Strike 2 item images.</p>
+                <div class="stats">
+                    <div class="stat"><span class="stat-num" data-stat="total">&nbsp;</span><span class="stat-label">Images</span></div>
+                    <div class="stat"><span class="stat-num" data-stat="stickers">&nbsp;</span><span class="stat-label">Stickers</span></div>
+                    <div class="stat"><span class="stat-num" data-stat="default_generated">&nbsp;</span><span class="stat-label">Skins</span></div>
+                    <div class="stat"><span class="stat-num" data-stat="coverage">&nbsp;</span><span class="stat-label">On Steam CDN</span></div>
+                </div>
+
+                <h2 id="get-the-file">Get the file</h2>
+                <div class="code-block"><div class="code-head"><div class="code-tabs" role="tablist" aria-label="Get the file"><button type="button" role="tab" id="get-t0" aria-controls="get-p0" aria-selected="true">URL</button><button type="button" role="tab" id="get-t1" aria-controls="get-p1" aria-selected="false" tabindex="-1">JavaScript</button><button type="button" role="tab" id="get-t2" aria-controls="get-p2" aria-selected="false" tabindex="-1">Python</button></div><button type="button" class="copy" aria-label="Copy code"></button></div><pre id="get-p0" role="tabpanel" aria-labelledby="get-t0"><code>https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/images.json</code></pre><pre id="get-p1" role="tabpanel" aria-labelledby="get-t1" hidden><code>const res = await fetch("https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/images.json");
+const images = await res.json();
+
+const url = images["econ/stickers/cologne2014/titan_holo"];</code></pre><pre id="get-p2" role="tabpanel" aria-labelledby="get-t2" hidden><code>import requests
+
+images = requests.get("https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/images.json").json()
+
+url = images["econ/stickers/cologne2014/titan_holo"]</code></pre></div>
+                <p>The file is around 9 MB, so cache it instead of fetching it on every request.</p>
+
+                <h2 id="keys">Keys</h2>
+                <p>Each key is the item's <code>image_inventory</code> value from the game files, without a file extension.</p>
+                <div class="code-block"><div class="code-head"><span class="code-label">images.json</span><button type="button" class="copy" aria-label="Copy code"></button></div><pre><code>{
+    <span class="t-key">"econ/stickers/cologne2014/titan_holo"</span>: <span class="t-str">"https://..."</span>,
+    <span class="t-key">"econ/weapon_cases/crate_community_21"</span>: <span class="t-str">"https://..."</span>,
+    <span class="t-key">"econ/default_generated/weapon_ak47_aq_ak47_cartel_light"</span>: <span class="t-str">"https://..."</span>
+}</code></pre></div>
+                <p>Skins are under <code>default_generated</code>. Some wears share the same image, so each skin has up to three:</p>
+                <div class="table-wrap"><table><thead><tr><th scope="col">Ending</th><th scope="col">Wear</th></tr></thead><tbody>
+                    <tr><td><code>_light</code></td><td>Factory New and Minimal Wear</td></tr>
+                    <tr><td><code>_medium</code></td><td>Field-Tested and Well-Worn</td></tr>
+                    <tr><td><code>_heavy</code></td><td>Battle-Scarred</td></tr>
+                </tbody></table></div>
+                <p>Sticker keys ending in <code>_1355_37</code> are sticker slabs.</p>
+
+                <h2 id="urls">URLs</h2>
+                <p>New images are hosted in this repo first, and their URL is replaced with the Steam one when it's available. The <a href="status.html">status page</a> lists the ones still on GitHub.</p>
+                <div class="table-wrap"><table><thead><tr><th scope="col">Type</th><th scope="col">What it is</th><th scope="col" class="num">Images</th></tr></thead><tbody>
+                    <tr><td>Economy CDN</td><td>Image used by the Steam Market. Preferred over the other two.<div class="shape">community.akamai.steamstatic.com/economy/image/...</div></td><td class="num" data-stat="economy"></td></tr>
+                    <tr><td>Static CDN</td><td>Steam icon URL, built from the hash of the game file.<div class="shape">cdn.steamstatic.com/apps/730/icons/...</div></td><td class="num" data-stat="static"></td></tr>
+                    <tr><td>Raw GitHub</td><td>Image hosted in this repo.<div class="shape">raw.githubusercontent.com/ByMykel/...</div></td><td class="num" data-stat="raw"></td></tr>
+                </tbody></table></div>
+                <p>The value is <code>null</code> when there is no image available yet.</p>
+
+                <h2 id="resizing">Resizing</h2>
+                <p>Add <code>/{width}x{height}</code> at the end of an Economy CDN URL to resize the image. You can use any size, it keeps the proportions. Some examples with a 512×384 image:</p>
+                <div class="table-wrap"><table><thead><tr><th scope="col">Ending</th><th scope="col">Result</th><th scope="col">Notes</th></tr></thead><tbody>
+                    <tr><td><code>/64x64</code></td><td><a href="https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwlcK3wiNK0POlPPNSI_GBGmKc_uJ_t-l9ASuywktwtW3dwt79eX6fZlUiCJJ1RbUPtkW8w4LiZe_i4ATYjN8WmH7gznQeZkk4ehM/64x64" target="_blank" rel="noopener">64×48</a></td><td></td></tr>
+                    <tr><td><code>/128x128</code></td><td><a href="https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwlcK3wiNK0POlPPNSI_GBGmKc_uJ_t-l9ASuywktwtW3dwt79eX6fZlUiCJJ1RbUPtkW8w4LiZe_i4ATYjN8WmH7gznQeZkk4ehM/128x128" target="_blank" rel="noopener">128×96</a></td><td></td></tr>
+                    <tr><td><code>/256x256</code></td><td><a href="https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwlcK3wiNK0POlPPNSI_GBGmKc_uJ_t-l9ASuywktwtW3dwt79eX6fZlUiCJJ1RbUPtkW8w4LiZe_i4ATYjN8WmH7gznQeZkk4ehM/256x256" target="_blank" rel="noopener">256×192</a></td><td></td></tr>
+                    <tr><td><code>/360x360</code></td><td><a href="https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwlcK3wiNK0POlPPNSI_GBGmKc_uJ_t-l9ASuywktwtW3dwt79eX6fZlUiCJJ1RbUPtkW8w4LiZe_i4ATYjN8WmH7gznQeZkk4ehM/360x360" target="_blank" rel="noopener">360×270</a></td><td></td></tr>
+                    <tr><td><code>/1024x1024</code></td><td><a href="https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwlcK3wiNK0POlPPNSI_GBGmKc_uJ_t-l9ASuywktwtW3dwt79eX6fZlUiCJJ1RbUPtkW8w4LiZe_i4ATYjN8WmH7gznQeZkk4ehM/1024x1024" target="_blank" rel="noopener">512×384</a></td><td>Never gets bigger than the original</td></tr>
+                    <tr><td><code>/128fx128f</code></td><td><a href="https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwlcK3wiNK0POlPPNSI_GBGmKc_uJ_t-l9ASuywktwtW3dwt79eX6fZlUiCJJ1RbUPtkW8w4LiZe_i4ATYjN8WmH7gznQeZkk4ehM/128fx128f" target="_blank" rel="noopener">128×128</a></td><td>With <code>f</code> you get the exact size, with padding around the image</td></tr>
+                    <tr><td><code>/256fx256f</code></td><td><a href="https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwlcK3wiNK0POlPPNSI_GBGmKc_uJ_t-l9ASuywktwtW3dwt79eX6fZlUiCJJ1RbUPtkW8w4LiZe_i4ATYjN8WmH7gznQeZkk4ehM/256fx256f" target="_blank" rel="noopener">256×256</a></td><td></td></tr>
+                    <tr><td><code>/360fx360f</code></td><td><a href="https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwlcK3wiNK0POlPPNSI_GBGmKc_uJ_t-l9ASuywktwtW3dwt79eX6fZlUiCJJ1RbUPtkW8w4LiZe_i4ATYjN8WmH7gznQeZkk4ehM/360fx360f" target="_blank" rel="noopener">360×360</a></td><td></td></tr>
+                    <tr><td><code>/512fx512f</code></td><td><a href="https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwlcK3wiNK0POlPPNSI_GBGmKc_uJ_t-l9ASuywktwtW3dwt79eX6fZlUiCJJ1RbUPtkW8w4LiZe_i4ATYjN8WmH7gznQeZkk4ehM/512fx512f" target="_blank" rel="noopener">512×512</a></td><td></td></tr>
+                </tbody></table></div>
+
+                <p>This doesn't work with Static CDN or GitHub URLs.</p>
+
+                <h2 id="other-images">Other images</h2>
+                <p>The repo also has some images that aren't part of <code>images.json</code>:</p>
+                <ul>
+                    <li><a href="highlights.html">Highlight thumbnails</a> for the Souvenir Highlight videos</li>
+                    <li><a href="pet-renders.html">Pet renders</a>, because the game has no images for the chickens</li>
+                </ul>
+                <p>For the rest of the item data (names, rarities, collections), see <a href="https://bymykel.github.io/CSGO-API/">CSGO-API</a>, which already includes these images.</p>
+                <h2 id="llms">Working with LLMs</h2>
+                <p>Everything in these docs is also in <a href="llms.txt">llms.txt</a>, so you can give it to your agent.</p>
+                <p class="footer-note">Not affiliated with Valve. Source on <a href="https://github.com/ByMykel/counter-strike-image-tracker">GitHub</a>.</p>
+            </main>
+
+            <aside class="toc" aria-label="On this page">
+                <p class="toc-title">On this page</p>
+                <ul>
+                    <li><a href="#get-the-file">Get the file</a></li>
+                    <li><a href="#keys">Keys</a></li>
+                    <li><a href="#urls">URLs</a></li>
+                    <li><a href="#resizing">Resizing</a></li>
+                    <li><a href="#other-images">Other images</a></li>
+                    <li><a href="#llms">Working with LLMs</a></li>
+                </ul>
+            </aside>
+        </div>
+
+        <script src="status-data.js"></script>
+        <script src="docs.js"></script>
+    </body>
+</html>
