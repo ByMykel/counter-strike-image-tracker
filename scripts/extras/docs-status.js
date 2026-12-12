@@ -55,7 +55,7 @@ const status = {
     categories,
     waiting,
     highlights: countHighlights('ww') + countHighlights('cn'),
-    pets: fs.readdirSync(PETS_DIR),
+    pets: fs.readdirSync(PETS_DIR).sort(),
 };
 
 fs.writeFileSync(STATUS_DATA, `${PREFIX}${JSON.stringify(status)};\n`);
