@@ -13,11 +13,15 @@
  * stopped and started again. When Steam answers with 429 (too many requests), it waits
  * and tries again.
  *
- * Usage: node scripts/steam/market-items.js [options]
+ * With a Steam username and password, it logs in and reads the market page of each item
+ * instead. A page can have the images of more items, so it needs fewer requests. It asks
+ * for the Steam Guard code if the account has it, and stops on the first 429.
+ *
+ * Usage: node scripts/steam/market-items.js [username] [password] [options]
  *
  *   --type <type>    Only one CSGO-API type: skins, stickers, agents, crates...
  *   --query <text>   Only items with this text in the market name
- *   --delay <ms>     Time between requests (default: 5000)
+ *   --delay <ms>     Time between requests (default: 5000, or 10000 with login)
  *   --all            Fetch every item again, even with a Steam URL
  *   --non-cdn        Only items that don't have a community.akamai.steamstatic.com URL
  */
@@ -33,11 +37,12 @@ const MAX_ATTEMPTS = 5;
 const RETRY_DELAY = 60 * 1000;
 const SAVE_EVERY = 25;
 
-const { values: options } = parseArgs({
+const { values: options, positionals } = parseArgs({
+    allowPositionals: true,
     options: {
         type: { type: 'string', default: '' },
         query: { type: 'string', default: '' },
-        delay: { type: 'string', default: '5000' },
+        delay: { type: 'string' },
         all: { type: 'boolean', default: false },
         'non-cdn': { type: 'boolean', default: false },
     },
@@ -110,30 +115,49 @@ async function fetchIcon(name) {
     throw new Error(`Steam didn't answer for ${name} after ${MAX_ATTEMPTS} attempts`);
 }
 
-async function updateImages(names, keysByName, images) {
+async function updateImages(names, keysByName, images, fetchIcons) {
+    const wait = Number(options.delay ?? (positionals.length > 0 ? 10000 : 5000));
     const notFound = [];
+    const done = new Set();
 
     for (const [index, name] of names.entries()) {
-        // An earlier item can share the same image
-        const keys = [...keysByName.get(name)].filter(key => needsUrl(images[key]));
-        if (keys.length === 0) continue;
+        // An earlier request can have its image already
+        if (done.has(name) || ![...keysByName.get(name)].some(key => needsUrl(images[key]))) continue;
 
-        const icon = await fetchIcon(name);
-        if (icon) {
-            for (const key of keys) images[key] = `${IMAGE_URL}/${icon}`;
-        } else {
-            notFound.push(name);
+        const icons = await fetchIcons(name);
+        for (const [found, icon] of icons) {
+            if (done.has(found)) continue;
+            done.add(found);
+            for (const key of keysByName.get(found) ?? []) {
+                if (needsUrl(images[key])) images[key] = `${IMAGE_URL}/${icon}`;
+            }
         }
-        console.log(`${index + 1}/${names.length} ${icon ? 'Found' : 'Not found'}: ${name}`);
+        if (!icons.has(name)) notFound.push(name);
+        console.log(`${index + 1}/${names.length} ${icons.has(name) ? 'Found' : 'Not found'}: ${name}`);
 
         if ((index + 1) % SAVE_EVERY === 0) saveImages(images);
-        if (index < names.length - 1) await delay(Number(options.delay));
+        if (index < names.length - 1) await delay(wait);
     }
 
     if (notFound.length > 0) console.log(`Not on the market:\n  ${notFound.join('\n  ')}`);
 }
 
+async function getFetcher() {
+    if (positionals.length === 0) {
+        return async name => {
+            const icon = await fetchIcon(name);
+            return new Map(icon ? [[name, icon]] : []);
+        };
+    }
+
+    const { login, fetchPageIcons } = require('../../utils/market-page');
+    const cookies = await login(...positionals);
+    console.log('Logged in');
+    return name => fetchPageIcons(cookies, name);
+}
+
 async function main() {
+    if (positionals.length !== 0 && positionals.length !== 2) throw new Error('Use both username and password, or none');
     if (options.all && options['non-cdn']) throw new Error('Use --all or --non-cdn, not both');
 
     const items = await fetchItems(options.type);
@@ -154,9 +178,10 @@ async function main() {
 
     const names = getNames(items, images);
     console.log(`${names.length} items to fetch`);
+    const fetchIcons = await getFetcher();
 
     try {
-        await updateImages(names, groupKeysByName(allItems), images);
+        await updateImages(names, groupKeysByName(allItems), images, fetchIcons);
     } finally {
         saveImages(images);
         cleanupLocalImages();
