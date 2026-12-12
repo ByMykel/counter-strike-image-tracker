@@ -1,24 +1,83 @@
-<h1 align="center">Counter-Strike Image Tracker</h1>
+<div align="center">
 
-## Fetching Images
+# Counter-Strike Image Tracker
 
-To get images, fetch the JSON file:
+A JSON file with all the Counter-Strike 2 item images.
 
-```bash
-https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/refs/heads/main/static/images.json
+[Docs](https://bymykel.github.io/counter-strike-image-tracker/) · [Status](https://bymykel.github.io/counter-strike-image-tracker/status.html) · [Report an issue](https://github.com/ByMykel/counter-strike-image-tracker/issues)
+
+<img src="static/pets/chicken_polish_blue_yellow.png" width="120" alt=""> <img src="static/pets/chicken_silkie_leopard.png" width="120" alt=""> <img src="static/pets/chicken_catalan_yellow_red_gradient.png" width="120" alt=""> <img src="static/pets/chicken_polish_green_with_red_head.png" width="120" alt=""> <img src="static/pets/chicken_silkie_splash.png" width="120" alt="">
+
+</div>
+
+## Get the file
+
+```
+https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/images.json
 ```
 
-The JSON structure contains the `image_inventory` as the key and the official CDN image URL as the value:
+```js
+const res = await fetch("https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/images.json");
+const images = await res.json();
+
+const url = images["econ/stickers/cologne2014/titan_holo"];
+```
+
+```python
+import requests
+
+images = requests.get("https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/images.json").json()
+
+url = images["econ/stickers/cologne2014/titan_holo"]
+```
+
+The file is around 9 MB, so cache it instead of fetching it on every request.
+
+## Keys
+
+Each key is the item's `image_inventory` value from the game files, without a file extension.
 
 ```json
 {
-    "econ/stickers/cologne2014/titan_foil_1355_37": "https://cdn.steamstatic.com/apps/730/icons/econ/stickers/cologne2014/titan_foil_1355_37.3dbb3370f9e2351f2d025f4c50c08e8ae3285b20.png",
-    "econ/stickers/cologne2014/titan_holo": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNagpU3uVRz_oZ7v8S0VuqX3PvE_eKKXXGaSxLgn5rhvFnC1lEsk4m7Tz4v9dXnEbFB2DMR3TflK7Ecql-bHIw",
-    "econ/stickers/cologne2014/titan_holo_1355_37": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNagpU3uVRz_oZ7v8S1kvqH7PZs-d77GWmbAmOp3sbdrTSixwht04ziAwt6qcnyfPFUgXMN5QOMC4xG-k4e1Kaq8sFG6vUcn",
-    "econ/stickers/cologne2014/virtuspro": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNagpU_uUwnkjYby8mxZuaqqPadvc6GXWjHEkbsltLZrFi-3xEp0sG3Um434dC_GbwIjCcFxW6dU5ZvHl6hL",
-    "econ/stickers/cologne2014/virtuspro_1355_37": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNagpU_uUwnkjYby8h0KvKf7V_c6bqnHVzSVxb8isbBsGHHhlE5ysGnVwov6IniRbQAjWJN3E7MM4USxw4D5d7S1J6z3NXU",
-    "econ/stickers/cologne2014/virtuspro_foil": "https://cdn.steamstatic.com/apps/730/icons/econ/stickers/cologne2014/virtuspro_foil.a82440c1d4aa3c55dd3b894e117793d8e696e63c.png",
-    ...
+    "econ/stickers/cologne2014/titan_holo": "https://...",
+    "econ/weapon_cases/crate_community_21": "https://...",
+    "econ/default_generated/weapon_ak47_aq_ak47_cartel_light": "https://..."
 }
 ```
 
+Skins are under `default_generated`. Some wears share the same image, so each skin has up to three:
+
+| Ending | Wear |
+| --- | --- |
+| `_light` | Factory New and Minimal Wear |
+| `_medium` | Field-Tested and Well-Worn |
+| `_heavy` | Battle-Scarred |
+
+Sticker keys ending in `_1355_37` are sticker slabs.
+
+## URLs
+
+New images are hosted in this repo first, and their URL is replaced with the Steam one when it's available. The [status page](https://bymykel.github.io/counter-strike-image-tracker/status.html) lists the ones still on GitHub.
+
+| Type | Host | What it is |
+| --- | --- | --- |
+| Economy CDN | `community.akamai.steamstatic.com` | Image used by the Steam Market. Preferred over the other two |
+| Static CDN | `cdn.steamstatic.com` | Steam icon URL, built from the hash of the game file |
+| Raw GitHub | `raw.githubusercontent.com` | Image hosted in this repo |
+
+The value is `null` when there is no image available yet.
+
+Economy CDN images can be [resized](https://bymykel.github.io/counter-strike-image-tracker/#resizing) by adding a size at the end of the URL, for example `/360x360`.
+
+## Other images
+
+The repo also has some images that aren't part of `images.json`:
+
+- [Highlight thumbnails](https://bymykel.github.io/counter-strike-image-tracker/highlights.html) for the Souvenir Highlight videos
+- [Pet renders](https://bymykel.github.io/counter-strike-image-tracker/pet-renders.html), because the game has no images for the chickens
+
+For the rest of the item data (names, rarities, collections), see [CSGO-API](https://bymykel.github.io/CSGO-API/), which already includes these images.
+
+## License
+
+[MIT](LICENSE). Not affiliated with Valve. Counter-Strike and all item names and images belong to Valve Corporation.

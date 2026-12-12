@@ -209,3 +209,17 @@ No flags. Runs without arguments.
 - Requires `ffmpeg-static`
 
 **Output directory:** `static/highlightreels/{ww,cn}/<def_index>.webp`
+
+---
+
+## update-status.js
+
+Refreshes the numbers shown in the [docs](https://bymykel.github.io/counter-strike-image-tracker/).
+
+```bash
+node scripts/update-status.js
+```
+
+No flags. Runs without arguments.
+
+**Output file:** `docs/status-data.js`
