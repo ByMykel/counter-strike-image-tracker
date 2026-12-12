@@ -65,6 +65,14 @@ Add `/{width}x{height}` at the end of an Economy CDN URL to resize the image. Yo
 
 This doesn't work with Static CDN or GitHub URLs.
 
+## How it works
+
+1. [counter-strike-file-tracker](https://github.com/ByMykel/counter-strike-file-tracker) checks Steam for new versions of the game and starts the workflow in this repo when the manifest ID changes.
+2. The workflow reads `pak01_dir.vpk`, downloads the archives with item images whose hash changed, and extracts the images with Source2Viewer.
+3. New images are added to `images.json` with a GitHub URL. The key is the file path without `panorama/images/` and the ending: `panorama/images/econ/stickers/cologne2014/titan_holo_png.vtex_c` is `econ/stickers/cologne2014/titan_holo`.
+4. Two scripts, run by hand, replace the GitHub URLs with Steam ones. `market-items.js` asks the Steam Market for the item by its `market_hash_name`. `hash-lookup.js` builds `https://cdn.steamstatic.com/apps/730/icons/{key}.{sha1}.png` from the local file and checks if it exists.
+5. Images with a Steam URL are deleted from the repo and added to `.gitignore`.
+
 ## Highlight thumbnails
 
 A thumbnail for each Souvenir Highlight video. They aren't in `images.json`. The file name is the highlight's `def_index`:

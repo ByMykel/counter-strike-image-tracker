@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>How it works · Counter-Strike Image Tracker</title>
+        <meta name="description" content="How an image gets from the game files to images.json." />
+        <link rel="icon" href="favicon.ico" sizes="48x48" />
+        <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://bymykel.github.io/counter-strike-image-tracker/" />
+        <meta property="og:title" content="How it works · Counter-Strike Image Tracker" />
+        <meta property="og:description" content="How an image gets from the game files to images.json." />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="How it works · Counter-Strike Image Tracker" />
+        <meta name="twitter:description" content="How an image gets from the game files to images.json." />
+
+        <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+
+        <link rel="stylesheet" href="style.css" />
+    </head>
+
+    <body>
+        <a class="skip" href="#content">Skip to content</a>
+
+        <header class="topbar">
+            <button type="button" class="copy" id="nav-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+                <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+            </button>
+        </header>
+        <div class="scrim" id="scrim"></div>
+
+        <div class="layout">
+            <aside class="sidebar" id="sidebar">
+
+                <nav aria-label="Documentation">
+                    <div class="nav-group">
+                        <p class="nav-title">Overview</p>
+                        <ul>
+                            <li><a class="nav-link" href="index.html"><span>Quick start</span></a></li>
+                            <li><a class="nav-link" href="how-it-works.html" aria-current="page"><span>How it works</span></a></li>
+                            <li><a class="nav-link" href="status.html"><span>Status</span><span class="nav-count" data-stat="coverage"></span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-group">
+                        <p class="nav-title">Other files</p>
+                        <ul>
+                            <li><a class="nav-link" href="highlights.html"><span>Highlight thumbnails</span><span class="nav-count" data-stat="highlights"></span></a></li>
+                            <li><a class="nav-link" href="pet-renders.html"><span>Pet renders</span><span class="nav-count" data-stat="pets"></span></a></li>
+                        </ul>
+                    </div>
+                    <hr class="nav-sep" />
+                    <ul class="nav-extra">
+                        <li><a class="nav-link" href="https://github.com/ByMykel/counter-strike-image-tracker" target="_blank" rel="noopener"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.67 0 8.2c0 3.63 2.29 6.7 5.47 7.78.4.07.55-.17.55-.39 0-.19-.01-.84-.01-1.53-2.01.38-2.53-.5-2.69-.96-.09-.24-.48-.96-.82-1.16-.28-.15-.68-.53-.01-.54.63-.01 1.08.59 1.23.84.72 1.24 1.87.89 2.33.68.07-.53.28-.89.51-1.1-1.78-.2-3.64-.91-3.64-4.05 0-.89.31-1.63.82-2.2-.08-.21-.36-1.05.08-2.17 0 0 .67-.22 2.2.84.64-.18 1.32-.28 2-.28.68 0 1.36.09 2 .28 1.53-1.07 2.2-.84 2.2-.84.44 1.13.16 1.97.08 2.17.51.57.82 1.3.82 2.2 0 3.15-1.87 3.84-3.65 4.05.29.26.54.75.54 1.52 0 1.1-.01 1.98-.01 2.26 0 .22.15.47.55.39C13.71 14.9 16 11.82 16 8.2 16 3.67 12.42 0 8 0"/></svg>GitHub</span></a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <main id="content">
+                <h1>How it works</h1>
+                <p class="subtitle">How an image gets from the game files to <code>images.json</code>.</p>
+
+                <h2 id="game-updates">Game updates</h2>
+                <p><a href="https://github.com/ByMykel/counter-strike-file-tracker">counter-strike-file-tracker</a> checks Steam for new versions of the game, every 15 minutes during Valve's working hours. Each version has a manifest ID, and when it changes it starts the <a href="https://github.com/ByMykel/counter-strike-image-tracker/blob/main/.github/workflows/download-and-extract-game-images.yml">workflow</a> in this repo.</p>
+
+                <h2 id="extracting-the-images">Extracting the images</h2>
+                <p>The game files are split into hundreds of <code>pak01_XXX.vpk</code> archives. <code>pak01_dir.vpk</code> is the index that says which archive has each file.</p>
+                <p>The workflow reads the index to find the archives with item images, and compares their hashes with the ones in <a href="https://github.com/ByMykel/counter-strike-image-tracker/blob/main/data/fileSha.json"><code>fileSha.json</code></a>. It only downloads the ones that changed, and <a href="https://github.com/ValveResourceFormat/ValveResourceFormat">Source2Viewer</a> converts the textures inside to PNG or SVG.</p>
+
+                <h2 id="adding-them">Adding them to images.json</h2>
+                <p>The key is the path of the file without <code>panorama/images/</code> and the ending. New images get a GitHub URL:</p>
+                <div class="code-block"><div class="code-head"><span class="code-label">Example</span><button type="button" class="copy" aria-label="Copy code"></button></div><pre><code><span class="t-comment"># Game file</span>
+panorama/images/econ/stickers/cologne2014/titan_holo_png.vtex_c
+
+<span class="t-comment"># Extracted image</span>
+static/panorama/images/econ/stickers/cologne2014/titan_holo_png.png
+
+<span class="t-comment"># Key</span>
+econ/stickers/cologne2014/titan_holo</code></pre></div>
+                <p>After that, the workflow commits the changes and starts the <a href="https://bymykel.github.io/CSGO-API/">CSGO-API</a> update.</p>
+
+                <h2 id="steam-urls">Finding the Steam URLs</h2>
+                <p>Two scripts replace the GitHub URLs with Steam ones. They're run by hand, because Steam limits the requests from GitHub Actions.</p>
+                <div class="table-wrap"><table><thead><tr><th scope="col">Script</th><th scope="col">How it finds the URL</th></tr></thead><tbody>
+                    <tr><td><a href="https://github.com/ByMykel/counter-strike-image-tracker/blob/main/scripts/steam/market-items.js"><code>market-items.js</code></a></td><td>Asks the Steam Market for each item by its <code>market_hash_name</code>. The response has the Economy CDN image.</td></tr>
+                    <tr><td><a href="https://github.com/ByMykel/counter-strike-image-tracker/blob/main/scripts/steam/hash-lookup.js"><code>hash-lookup.js</code></a></td><td>Static CDN URLs contain the SHA1 of the image, so it builds the URL from the local file and checks if it exists. It also works for images that aren't market items.</td></tr>
+                </tbody></table></div>
+                <div class="code-block"><div class="code-head"><span class="code-label">Static CDN URL</span><button type="button" class="copy" aria-label="Copy code"></button></div><pre><code>https://cdn.steamstatic.com/apps/730/icons/{key}.{sha1}.png</code></pre></div>
+                <p>New items can take a while to get a Steam URL, and some images never get one. The <a href="status.html">status page</a> lists the ones that are still missing.</p>
+
+                <h2 id="local-images">Deleting local images</h2>
+                <p>Once an image has a Steam URL, the local file is deleted and added to <code>.gitignore</code>, so the workflow doesn't add it again the next time that archive changes. The repo only keeps the images that Steam doesn't have yet.</p>
+            </main>
+
+            <aside class="toc" aria-label="On this page">
+                <p class="toc-title">On this page</p>
+                <ul>
+                    <li><a href="#game-updates">Game updates</a></li>
+                    <li><a href="#extracting-the-images">Extracting the images</a></li>
+                    <li><a href="#adding-them">Adding them to images.json</a></li>
+                    <li><a href="#steam-urls">Finding the Steam URLs</a></li>
+                    <li><a href="#local-images">Deleting local images</a></li>
+                </ul>
+            </aside>
+        </div>
+
+        <script src="status-data.js"></script>
+        <script src="docs.js"></script>
+    </body>
+</html>

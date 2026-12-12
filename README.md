@@ -57,7 +57,7 @@ Sticker keys ending in `_1355_37` are sticker slabs.
 
 ## URLs
 
-New images are hosted in this repo first, and their URL is replaced with the Steam one when it's available. The [status page](https://bymykel.github.io/counter-strike-image-tracker/status.html) lists the ones still on GitHub.
+New images are hosted in this repo first, and their URL is replaced with the Steam one when it's available. The [status page](https://bymykel.github.io/counter-strike-image-tracker/status.html) lists the ones still on GitHub, and [How it works](https://bymykel.github.io/counter-strike-image-tracker/how-it-works.html) explains the process.
 
 | Type | Host | What it is |
 | --- | --- | --- |
