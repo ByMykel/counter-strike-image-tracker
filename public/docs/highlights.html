@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>Highlight thumbnails · Counter-Strike Image Tracker</title>
+        <meta name="description" content="A thumbnail for each Souvenir Highlight video." />
+        <link rel="icon" href="favicon.ico" sizes="48x48" />
+        <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://bymykel.github.io/counter-strike-image-tracker/" />
+        <meta property="og:title" content="Highlight thumbnails · Counter-Strike Image Tracker" />
+        <meta property="og:description" content="A thumbnail for each Souvenir Highlight video." />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="Highlight thumbnails · Counter-Strike Image Tracker" />
+        <meta name="twitter:description" content="A thumbnail for each Souvenir Highlight video." />
+
+        <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+
+        <link rel="stylesheet" href="style.css" />
+    </head>
+
+    <body>
+        <a class="skip" href="#content">Skip to content</a>
+
+        <header class="topbar">
+            <button type="button" class="copy" id="nav-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+                <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+            </button>
+        </header>
+        <div class="scrim" id="scrim"></div>
+
+        <div class="layout">
+            <aside class="sidebar" id="sidebar">
+
+                <nav aria-label="Documentation">
+                    <div class="nav-group">
+                        <p class="nav-title">Overview</p>
+                        <ul>
+                            <li><a class="nav-link" href="index.html"><span>Quick start</span></a></li>
+                            <li><a class="nav-link" href="how-it-works.html"><span>How it works</span></a></li>
+                            <li><a class="nav-link" href="status.html"><span>Status</span><span class="nav-count" data-stat="coverage"></span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-group">
+                        <p class="nav-title">Other files</p>
+                        <ul>
+                            <li><a class="nav-link" href="highlights.html" aria-current="page"><span>Highlight thumbnails</span><span class="nav-count" data-stat="highlights"></span></a></li>
+                            <li><a class="nav-link" href="pet-renders.html"><span>Pet renders</span><span class="nav-count" data-stat="pets"></span></a></li>
+                        </ul>
+                    </div>
+                    <hr class="nav-sep" />
+                    <ul class="nav-extra">
+                        <li><a class="nav-link" href="https://github.com/ByMykel/counter-strike-image-tracker" target="_blank" rel="noopener"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.67 0 8.2c0 3.63 2.29 6.7 5.47 7.78.4.07.55-.17.55-.39 0-.19-.01-.84-.01-1.53-2.01.38-2.53-.5-2.69-.96-.09-.24-.48-.96-.82-1.16-.28-.15-.68-.53-.01-.54.63-.01 1.08.59 1.23.84.72 1.24 1.87.89 2.33.68.07-.53.28-.89.51-1.1-1.78-.2-3.64-.91-3.64-4.05 0-.89.31-1.63.82-2.2-.08-.21-.36-1.05.08-2.17 0 0 .67-.22 2.2.84.64-.18 1.32-.28 2-.28.68 0 1.36.09 2 .28 1.53-1.07 2.2-.84 2.2-.84.44 1.13.16 1.97.08 2.17.51.57.82 1.3.82 2.2 0 3.15-1.87 3.84-3.65 4.05.29.26.54.75.54 1.52 0 1.1-.01 1.98-.01 2.26 0 .22.15.47.55.39C13.71 14.9 16 11.82 16 8.2 16 3.67 12.42 0 8 0"/></svg>GitHub</span></a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <main id="content">
+                <h1>Highlight thumbnails</h1>
+                <p class="subtitle">A thumbnail for each Souvenir Highlight video.</p>
+
+                <h2 id="url-format">URL format</h2>
+                <p>These images aren't in <code>images.json</code>. The file name is the highlight's <code>def_index</code>:</p>
+                <div class="code-block"><div class="code-head"><span class="code-label">URL</span><button type="button" class="copy" aria-label="Copy code"></button></div><pre><code>https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/highlightreels/{ww|cn}/{def_index}.webp</code></pre></div>
+                <p><code>ww</code> is the English version and <code>cn</code> the Chinese one.</p>
+                <p>The <code>ww</code> thumbnails are also included in <a href="https://bymykel.github.io/CSGO-API/highlights.html">CSGO-API highlights</a>.</p>
+
+                <h2 id="majors">Majors</h2>
+                <p>For some Majors the videos were also made in Chinese, with the text on screen translated. Those have both versions. The Budapest 2025 videos are the same in both languages, so there's only <code>ww</code>.</p>
+                <div class="table-wrap"><table><thead><tr><th scope="col">Major</th><th scope="col"><code>def_index</code></th><th scope="col" class="num"><code>ww</code></th><th scope="col" class="num"><code>cn</code></th></tr></thead><tbody>
+                    <tr><td>Austin 2025</td><td>1 to 492</td><td class="num">492</td><td class="num">492</td></tr>
+                    <tr><td>Budapest 2025</td><td>493 to 865</td><td class="num">373</td><td class="num">0</td></tr>
+                    <tr><td>Cologne 2026</td><td>866 to 926</td><td class="num">61</td><td class="num">61</td></tr>
+                </tbody></table></div>
+
+                <h2 id="examples">Examples</h2>
+                <h3>Austin 2025</h3>
+                <div class="tiles pairs">
+                    <a href="https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/highlightreels/ww/139.webp" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/highlightreels/ww/139.webp">ww/139.webp</a>
+                    <a href="https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/highlightreels/cn/139.webp" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/highlightreels/cn/139.webp">cn/139.webp</a>
+                    <a href="https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/highlightreels/ww/417.webp" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/highlightreels/ww/417.webp">ww/417.webp</a>
+                    <a href="https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/highlightreels/cn/417.webp" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/highlightreels/cn/417.webp">cn/417.webp</a>
+                </div>
+                <h3>Budapest 2025</h3>
+                <div class="tiles pairs">
+                    <a href="https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/highlightreels/ww/602.webp" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/highlightreels/ww/602.webp">ww/602.webp</a>
+                    <a href="https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/highlightreels/ww/788.webp" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/highlightreels/ww/788.webp">ww/788.webp</a>
+                </div>
+                <h3>Cologne 2026</h3>
+                <div class="tiles pairs">
+                    <a href="https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/highlightreels/ww/905.webp" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/highlightreels/ww/905.webp">ww/905.webp</a>
+                    <a href="https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/highlightreels/cn/905.webp" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/highlightreels/cn/905.webp">cn/905.webp</a>
+                    <a href="https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/highlightreels/ww/926.webp" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/highlightreels/ww/926.webp">ww/926.webp</a>
+                    <a href="https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/highlightreels/cn/926.webp" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/highlightreels/cn/926.webp">cn/926.webp</a>
+                </div>
+            </main>
+
+            <aside class="toc" aria-label="On this page">
+                <p class="toc-title">On this page</p>
+                <ul>
+                    <li><a href="#url-format">URL format</a></li>
+                    <li><a href="#majors">Majors</a></li>
+                    <li><a href="#examples">Examples</a></li>
+                </ul>
+            </aside>
+        </div>
+
+        <script src="status-data.js"></script>
+        <script src="docs.js"></script>
+    </body>
+</html>

@@ -13,11 +13,11 @@ A JSON file with all the Counter-Strike 2 item images.
 ## Get the file
 
 ```
-https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/images.json
+https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/public/api/images.json
 ```
 
 ```js
-const res = await fetch("https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/images.json");
+const res = await fetch("https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/public/api/images.json");
 const images = await res.json();
 
 const url = images["econ/stickers/cologne2014/titan_holo"];
@@ -26,7 +26,7 @@ const url = images["econ/stickers/cologne2014/titan_holo"];
 ```python
 import requests
 
-images = requests.get("https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/images.json").json()
+images = requests.get("https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/public/api/images.json").json()
 
 url = images["econ/stickers/cologne2014/titan_holo"]
 ```
@@ -57,7 +57,7 @@ Sticker keys ending in `_1355_37` are sticker slabs.
 
 ## URLs
 
-New images are hosted in this repo first, and their URL is replaced with the Steam one when it's available. The [status page](https://bymykel.github.io/counter-strike-image-tracker/status.html) lists the ones still on GitHub.
+New images are hosted in this repo first, and their URL is replaced with the Steam one when it's available. The [status page](https://bymykel.github.io/counter-strike-image-tracker/status.html) lists the ones still on GitHub, and [How it works](https://bymykel.github.io/counter-strike-image-tracker/how-it-works.html) explains the process.
 
 | Type | Host | What it is |
 | --- | --- | --- |

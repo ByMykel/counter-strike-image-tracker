@@ -1,0 +1,98 @@
+# Counter-Strike Image Tracker
+
+> A JSON file with all the Counter-Strike 2 item images.
+
+- File: https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/public/api/images.json
+- Docs: https://bymykel.github.io/counter-strike-image-tracker/
+- Source: https://github.com/ByMykel/counter-strike-image-tracker
+
+The file is around 9 MB, so cache it instead of fetching it on every request.
+
+## Usage
+
+```js
+const res = await fetch("https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/public/api/images.json");
+const images = await res.json();
+
+const url = images["econ/stickers/cologne2014/titan_holo"];
+```
+
+```python
+import requests
+
+images = requests.get("https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/public/api/images.json").json()
+
+url = images["econ/stickers/cologne2014/titan_holo"]
+```
+
+## Keys
+
+The file is a flat object. Each key is the item's `image_inventory` value from the game files, without a file extension. Each value is the image URL, or `null` when there is no image available yet.
+
+```json
+{
+    "econ/stickers/cologne2014/titan_holo": "https://...",
+    "econ/weapon_cases/crate_community_21": "https://...",
+    "econ/default_generated/weapon_ak47_aq_ak47_cartel_light": "https://..."
+}
+```
+
+Skins are under `econ/default_generated/`. Some wears share the same image, so each skin has up to three:
+
+- `_light`: Factory New and Minimal Wear
+- `_medium`: Field-Tested and Well-Worn
+- `_heavy`: Battle-Scarred
+
+Sticker keys ending in `_1355_37` are sticker slabs.
+
+## URLs
+
+New images are hosted in this repo first, and their URL is replaced with the Steam one when it's available.
+
+- Economy CDN (`https://community.akamai.steamstatic.com/economy/image/...`): image used by the Steam Market. Preferred over the other two.
+- Static CDN (`https://cdn.steamstatic.com/apps/730/icons/...`): Steam icon URL, built from the hash of the game file.
+- Raw GitHub (`https://raw.githubusercontent.com/ByMykel/...`): image hosted in this repo.
+
+## Resizing
+
+Add `/{width}x{height}` at the end of an Economy CDN URL to resize the image. You can use any size, it keeps the proportions and never gets bigger than the original. With `f` you get the exact size, with padding around the image. Examples with a 512x384 image:
+
+- `/128x128`: 128x96
+- `/360x360`: 360x270
+- `/1024x1024`: 512x384
+- `/128fx128f`: 128x128
+- `/360fx360f`: 360x360
+
+This doesn't work with Static CDN or GitHub URLs.
+
+## How it works
+
+1. [counter-strike-file-tracker](https://github.com/ByMykel/counter-strike-file-tracker) checks Steam for new versions of the game and starts the workflow in this repo when the manifest ID changes.
+2. The workflow reads `pak01_dir.vpk`, downloads the archives with item images whose hash changed, and extracts the images with Source2Viewer.
+3. New images are added to `images.json` with a GitHub URL. The key is the file path without `panorama/images/` and the ending: `panorama/images/econ/stickers/cologne2014/titan_holo_png.vtex_c` is `econ/stickers/cologne2014/titan_holo`.
+4. Two scripts, run by hand, replace the GitHub URLs with Steam ones. `market-items.js` asks the Steam Market for the item by its `market_hash_name`. `hash-lookup.js` builds `https://cdn.steamstatic.com/apps/730/icons/{key}.{sha1}.png` from the local file and checks if it exists.
+5. Images with a Steam URL are deleted from the repo and added to `.gitignore`.
+
+## Highlight thumbnails
+
+A thumbnail for each Souvenir Highlight video. They aren't in `images.json`. The file name is the highlight's `def_index`:
+
+`https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/highlightreels/{ww|cn}/{def_index}.webp`
+
+`ww` is the English version and `cn` the Chinese one.
+
+- Austin 2025 (`def_index` 1 to 492): `ww` and `cn`
+- Budapest 2025 (`def_index` 493 to 865): only `ww`
+- Cologne 2026 (`def_index` 866 to 926): `ww` and `cn`
+
+## Pet renders
+
+The game doesn't have inventory images for the chickens, so these are rendered from the 3D models. They aren't in `images.json`:
+
+`https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/pets/{file}`
+
+File names: https://github.com/ByMykel/counter-strike-image-tracker/tree/main/static/pets
+
+## Item data
+
+For names, rarities, collections and the rest of the item data, see CSGO-API, which already includes these images: https://bymykel.github.io/CSGO-API/llms.txt
