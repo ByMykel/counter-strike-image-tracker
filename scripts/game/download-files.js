@@ -10,6 +10,9 @@
  *   data/manifestId.txt   The last game version that was downloaded
  *   data/fileSha.json     The hash of each archive in that version
  *
+ * They're only updated when everything was downloaded. If an archive fails, the script
+ * stops with an error so the workflow fails, and the next run downloads it again.
+ *
  * Runs in the workflow on every game update.
  *
  * Usage: node scripts/game/download-files.js <username> <password> [--recheck | --force]
@@ -80,7 +83,7 @@ async function downloadWithRetry(files, name) {
         try {
             return await download(files, name);
         } catch (error) {
-            if (attempt === MAX_ATTEMPTS) throw error;
+            if (attempt === MAX_ATTEMPTS) throw new Error(`Failed ${name}: ${errorText(error)}`);
             const wait = RETRY_DELAY * 2 ** (attempt - 1);
             console.log(`Failed ${name}, waiting ${wait / 1000}s (${attempt}/${MAX_ATTEMPTS})`);
             await delay(wait);
@@ -99,18 +102,14 @@ function getImageArchives() {
 }
 
 async function downloadArchives(files, hasChanged) {
-    await download(files, 'pak01_dir.vpk');
+    await downloadWithRetry(files, 'pak01_dir.vpk');
     const archives = getImageArchives().filter(hasChanged);
     console.log(`${archives.length} archives to download`);
 
     for (const archive of archives) {
         const name = `pak01_${archive}.vpk`;
-        try {
-            await downloadWithRetry(files, name);
-            console.log(`Downloaded ${name}`);
-        } catch (error) {
-            console.error(`Failed ${name}: ${errorText(error)}`);
-        }
+        await downloadWithRetry(files, name);
+        console.log(`Downloaded ${name}`);
         await delay(DOWNLOAD_DELAY);
     }
 }
