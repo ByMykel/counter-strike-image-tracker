@@ -6,9 +6,12 @@ const { isEconomyUrl, localPng } = require('./images');
 const ITEMS_URL = 'https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en';
 const IMAGE_URL = 'https://community.akamai.steamstatic.com/economy/image';
 const CDN_URL = 'https://cdn.steamstatic.com/apps/730/icons';
+const MARKET_URL = 'https://steamcommunity.com/market/actions';
 const CDN_KEY = /\/apps\/730\/icons\/(econ\/.+?)\.[0-9a-f]{40}\.png$/;
 const MAX_ATTEMPTS = 5;
 const RETRY_DELAY = 60 * 1000;
+const BUSY = 10;
+const BUSY_DELAY = 15000;
 
 class RateLimitError extends Error {}
 
@@ -39,7 +42,8 @@ const decodeHtml = text => text
 
 // Economy URLs can end with a size like /64fx48f, cdn URLs have the key in the path
 function toItem(name, src) {
-    const url = src.replace(/^http:/, 'https:').replace(/(\/economy\/image\/[^/"]+)\/.*$/, '$1');
+    const url = src.replace(/^http:/, 'https:').replace(/(\/economy\/image\/[^/"]+)\/.*$/, '$1')
+        .replace('https://community.steamstatic.com/', 'https://community.akamai.steamstatic.com/');
     const key = url.match(CDN_KEY)?.[1];
     return { name: decodeHtml(name), url: key ? `${CDN_URL}/${url.split('/icons/')[1]}` : url, key };
 }
@@ -64,6 +68,47 @@ function itemsOf(description) {
         const name = (description.market_hash_name || description.name).replace(/^Graffiti \|/, 'Sealed Graffiti |');
         items.unshift({ name, url: `${IMAGE_URL}/${description.icon_url}` });
     }
+    return items;
+}
+
+// Market search with "Search in descriptions" on
+async function searchMarket(query, start, cookies) {
+    const search = {
+        appid: 730,
+        strQuery: query,
+        bSearchDescriptions: true,
+        filters: {},
+        price: { eCurrency: 3 },
+        accessoryFilters: {},
+        start,
+    };
+    const params = new URLSearchParams({ q: 'SearchDescriptions', qp: JSON.stringify([search]) });
+
+    for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+        const response = await request(`${MARKET_URL}?${params}`, {
+            'x-valve-request-type': 'queryAction',
+            ...(cookies && { Cookie: cookies }),
+        });
+        const page = (await response.json())?.data;
+        if (page?.eResult === 1) return page;
+        if (page?.eResult !== BUSY) throw new Error(`Unexpected response from the market (eResult ${page?.eResult})`);
+        console.log(`Market busy, waiting ${BUSY_DELAY / 1000}s (${attempt}/${MAX_ATTEMPTS})`);
+        await delay(BUSY_DELAY);
+    }
+    throw new RateLimitError(`Market busy after ${MAX_ATTEMPTS} attempts`);
+}
+
+// Attached items come first, they have economy URLs and the descriptions only cdn ones
+function listingItems(listing) {
+    const items = [];
+    const add = accessories => {
+        for (const accessory of accessories ?? []) {
+            if (accessory.description) items.push(...itemsOf(accessory.description));
+            add(accessory.nested_accessories);
+        }
+    };
+    add(listing.asset?.asset_accessories);
+    if (listing.description) items.push(...itemsOf(listing.description));
     return items;
 }
 
@@ -146,6 +191,8 @@ module.exports = {
     toItem,
     findAttachments,
     itemsOf,
+    searchMarket,
+    listingItems,
     fetchKeysByName,
     updateImages,
 };
