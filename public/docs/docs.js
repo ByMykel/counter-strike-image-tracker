@@ -65,6 +65,34 @@
         if (pref) select(pref);
     });
 
+    // Site switcher. The menu lives outside the sidebar so the mobile top bar can open it too.
+    const brandMenu = document.getElementById("brand-menu");
+    const brandButtons = document.querySelectorAll('[aria-controls="brand-menu"]');
+    let brandOpenedBy = null;
+    const setBrandMenu = button => {
+        brandButtons.forEach(b => b.setAttribute("aria-expanded", b === button));
+        brandMenu.hidden = !button;
+        brandOpenedBy = button;
+        if (!button) return;
+        const { left, bottom, width } = button.getBoundingClientRect();
+        // The top bar button is narrow, so the menu gets a minimum width there
+        const menuWidth = button.matches(".topbar-brand") ? Math.max(width, 256) : width;
+        Object.assign(brandMenu.style, {
+            left: `${Math.min(left, innerWidth - menuWidth - 12)}px`,
+            top: `${bottom + 6}px`,
+            width: `${menuWidth}px`,
+        });
+    };
+    brandButtons.forEach(button => button.addEventListener("click", () => setBrandMenu(brandOpenedBy === button ? null : button)));
+    document.addEventListener("click", event => {
+        if (!event.target.closest('[aria-controls="brand-menu"], #brand-menu')) setBrandMenu(null);
+    });
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") setBrandMenu(null);
+    });
+    window.addEventListener("resize", () => setBrandMenu(null));
+    document.addEventListener("scroll", () => setBrandMenu(null), true);
+
     // Mobile nav
     const toggle = document.getElementById("nav-toggle");
     const setNav = open => {
@@ -73,6 +101,9 @@
     };
     toggle.addEventListener("click", () => setNav(!document.body.classList.contains("nav-open")));
     document.getElementById("scrim").addEventListener("click", () => setNav(false));
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") setNav(false);
+    });
 
     // Highlight the current section in the toc
     const tocLinks = [...document.querySelectorAll(".toc a")];
