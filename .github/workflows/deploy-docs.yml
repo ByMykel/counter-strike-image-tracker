@@ -5,14 +5,14 @@ on:
   push:
     branches: [main]
     paths:
-      - "public/docs/**"
+      - "docs/**"
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  upload:
+  build:
     runs-on: ubuntu-latest
 
     permissions:
@@ -21,13 +21,15 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          sparse-checkout: public/docs
+          sparse-checkout: docs
+      - uses: actions/setup-node@v7
+      - run: npm run docs
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: public/docs
+          path: docs/dist
 
   deploy:
-    needs: upload
+    needs: build
     runs-on: ubuntu-latest
 
     permissions:

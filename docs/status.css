@@ -1,0 +1,32 @@
+.hero strong { display: block; font-size: clamp(3rem, 9vw, 4.5rem); line-height: 1; font-weight: 650; letter-spacing: -0.035em; color: var(--text); margin-top: 2rem; }
+.hero p { font-size: 1.05rem; margin: 0.75rem 0 0; }
+main { --economy: #257de0; --static: #00b894; --raw: #f47230; }
+@media (prefers-color-scheme: dark) { main { --economy: #338ced; --static: #00a888; --raw: #e76624; } }
+.economy { --c: var(--economy); } .static { --c: var(--static); } .raw { --c: var(--raw); }
+.bar { display: flex; gap: 2px; }
+.bar i { display: block; min-width: 2px; background: var(--c); }
+.bar.tall { height: 28px; margin-top: 1.75rem; }
+.bar.tall i { border-radius: 4px; color: #fff; font: 600 13px/28px "Inter", system-ui, sans-serif; padding-left: 8px; white-space: nowrap; }
+.bar.tall i.bare { padding: 0; }
+.bar.thin { height: 8px; margin-top: 0.5rem; }
+.bar.thin i:first-child { border-radius: 4px 0 0 4px; }
+.bar.thin i:last-child { border-radius: 0 4px 4px 0; }
+.bar.thin i:only-child { border-radius: 4px; }
+main .legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem 1.5rem; margin: 1rem 0 0; padding: 0; list-style: none; font-size: 14px; }
+main .legend li { margin: 0; }
+.legend b { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--text); }
+.legend b::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
+.legend span { color: var(--muted); display: block; }
+td.w { width: 45%; }
+.zero { color: var(--faint); }
+summary { cursor: pointer; }
+#waiting { border-top: 1px solid var(--border); font-size: 14px; }
+#waiting details { border-bottom: 1px solid var(--border); }
+#waiting summary { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0.5rem; list-style: none; color: var(--text); }
+#waiting summary::-webkit-details-marker { display: none; }
+#waiting summary span:first-child { overflow-wrap: anywhere; }
+#waiting summary span:first-child::before { content: "+"; display: inline-block; width: 1.25rem; color: var(--muted); }
+#waiting details[open] summary span:first-child::before { content: "−"; }
+#waiting summary:hover { background: var(--bg-hover); }
+.more { font: inherit; color: var(--text); background: var(--bg-soft); border: 1px solid var(--border); border-radius: 6px; padding: 0.4rem 0.8rem; margin-bottom: 1.5rem; cursor: pointer; }
+@media (max-width: 560px) { main .legend { grid-template-columns: 1fr; } td.w, th.w { display: none; } }

@@ -9,7 +9,7 @@ module.exports = {
 
     IMAGES_JSON: path.join(ROOT, 'public', 'api', 'images.json'),
     DEFAULT_GENERATED_JSON: path.join(ROOT, 'public', 'api', 'default_generated.json'),
-    STATUS_DATA: path.join(ROOT, 'public', 'docs', 'status-data.js'),
+    STATUS_DATA: path.join(ROOT, 'docs', 'status-data.js'),
 
     MANIFEST_ID: path.join(ROOT, 'data', 'manifestId.txt'),
     FILE_SHA: path.join(ROOT, 'data', 'fileSha.json'),

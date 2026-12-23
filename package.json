@@ -1,6 +1,7 @@
 {
   "scripts": {
-    "update-status": "node scripts/extras/docs-status.js"
+    "update-status": "node scripts/extras/docs-status.js",
+    "docs": "npx --yes github:ByMykel/littledocs build docs"
   },
   "dependencies": {
     "ffmpeg-static": "^5.3.0",

@@ -2,7 +2,7 @@
  * Updates the numbers on the Status page of the docs.
  *
  * Counts the images by category and by type of URL, and lists the ones that don't have
- * a Steam URL yet. The result goes to public/docs/status-data.js.
+ * a Steam URL yet. The result goes to docs/status-data.js.
  *
  * Runs in the workflow on every game update. Run it by hand after the scripts in
  * scripts/steam, because they change the numbers too.
