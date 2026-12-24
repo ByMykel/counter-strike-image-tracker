@@ -48,6 +48,6 @@ export default {
         { group: "Counter-Strike", name: "Image Tracker", url: "https://bymykel.com/counter-strike-image-tracker/" },
         { name: "Browse items", url: "https://bymykel.com/counter-strike-items/", external: true },
     ],
-    links: [{ label: "Privacy", url: "https://bymykel.com/privacy/", icon: "shield", sameTab: true }],
+    links: [{ label: "Privacy", url: "https://bymykel.com/privacy/", icon: "privacy-policy", sameTab: true }],
     footer: 'Not affiliated with Valve. Counter-Strike is a trademark of Valve Corporation. All game content, including names, images and data, belongs to Valve or its respective owners. Source on <a href="https://github.com/ByMykel/counter-strike-image-tracker">GitHub</a>.',
 };
