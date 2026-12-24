@@ -1,0 +1,49 @@
+name: Update images
+
+on:
+  # Sent by counter-strike-file-tracker when there is a new version of the game
+  repository_dispatch:
+    types: [game-files-updated]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download images
+        run: |
+          node download-images.js
+          echo "MANIFEST_ID=$(cat static/manifestId.txt)" >> "$GITHUB_ENV"
+        env:
+          STEAM_USERNAME: ${{ secrets.USERNAME }}
+          STEAM_PASSWORD: ${{ secrets.PASSWORD }}
+
+      - name: Commit changes
+        id: commit
+        uses: stefanzweifel/git-auto-commit-action@v7
+        with:
+          commit_message: "manifest ${{ env.MANIFEST_ID }}"
+
+      # Always, as the files of the game can change without new images
+      - name: Update CSGO-API
+        run: gh api repos/ByMykel/CSGO-API/dispatches -f event_type=game-images-updated
+        env:
+          GH_TOKEN: ${{ secrets.PAT_TOKEN }}

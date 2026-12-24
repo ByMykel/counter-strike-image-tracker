@@ -8,27 +8,27 @@
  * Run it by hand when a new Major adds highlights. Check if the frame looks good, and if
  * it doesn't, add the Major to FRAME_SECONDS, delete its thumbnails and run it again.
  *
- * Usage: node scripts/extras/highlight-thumbnails.js
+ * Usage: node scripts/highlight-thumbnails.js
  */
-const ffmpegPath = require('ffmpeg-static');
-const ffmpeg = require('fluent-ffmpeg');
-const fs = require('fs');
-const path = require('path');
-const { HIGHLIGHTS_DIR } = require('../../utils/paths');
+import ffmpegPath from "ffmpeg-static";
+import ffmpeg from "fluent-ffmpeg";
+import fs from "node:fs";
+import path from "node:path";
+import { HIGHLIGHTS_DIR } from "../utils/paths.js";
 
-const API_URL = 'https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api';
+const API_URL = "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api";
 const VIDEO_TIMEOUT = 30000;
 
 const LANGUAGES = [
-    { folder: 'ww', code: 'en', skip: [] },
+    { folder: "ww", code: "en", skip: [] },
     // Budapest 2025 has the same videos in both languages
-    { folder: 'cn', code: 'zh-CN', skip: ['2025年布达佩斯'] },
+    { folder: "cn", code: "zh-CN", skip: ["2025年布达佩斯"] },
 ];
 
 const DEFAULT_SECOND = 3;
 const FRAME_SECONDS = {
-    'Budapest 2025': 2,
-    'Cologne 2026': 3.5,
+    "Budapest 2025": 2,
+    "Cologne 2026": 3.5,
 };
 
 ffmpeg.setFfmpegPath(ffmpegPath);
@@ -40,25 +40,31 @@ function saveFrame(video, second, output) {
             .frames(1)
             .output(output)
             .outputOptions([
-                '-c:v', 'libwebp',
-                '-vf', 'scale=960:-1',
-                '-quality', '72',
-                '-compression_level', '6',
-                '-t', '1',
-                '-threads', '2',
+                "-c:v",
+                "libwebp",
+                "-vf",
+                "scale=960:-1",
+                "-quality",
+                "72",
+                "-compression_level",
+                "6",
+                "-t",
+                "1",
+                "-threads",
+                "2",
             ]);
 
         const timer = setTimeout(() => {
-            command.kill('SIGTERM');
-            reject(new Error('Timeout'));
+            command.kill("SIGTERM");
+            reject(new Error("Timeout"));
         }, VIDEO_TIMEOUT);
 
         command
-            .on('end', () => {
+            .on("end", () => {
                 clearTimeout(timer);
                 resolve();
             })
-            .on('error', error => {
+            .on("error", error => {
                 clearTimeout(timer);
                 reject(error);
             })

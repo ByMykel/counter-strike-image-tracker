@@ -1,20 +1,14 @@
-const path = require('path');
+import path from "node:path";
 
-const ROOT = path.join(__dirname, '..');
+export const ROOT = path.join(import.meta.dirname, "..");
 
-module.exports = {
-    ROOT,
-    GITIGNORE: path.join(ROOT, '.gitignore'),
-    TEMP_DIR: path.join(ROOT, 'temp'),
+export const IGNORED_IMAGES = path.join(ROOT, "data", "ignored-images.json");
 
-    IMAGES_JSON: path.join(ROOT, 'public', 'api', 'images.json'),
-    DEFAULT_GENERATED_JSON: path.join(ROOT, 'public', 'api', 'default_generated.json'),
-    STATUS_DATA: path.join(ROOT, 'docs', 'status-data.js'),
+export const IMAGES_JSON = path.join(ROOT, "public", "api", "images.json");
+export const DEFAULT_GENERATED_JSON = path.join(ROOT, "public", "api", "default_generated.json");
 
-    MANIFEST_ID: path.join(ROOT, 'data', 'manifestId.txt'),
-    FILE_SHA: path.join(ROOT, 'data', 'fileSha.json'),
-
-    IMAGES_DIR: path.join(ROOT, 'static', 'panorama', 'images'),
-    HIGHLIGHTS_DIR: path.join(ROOT, 'static', 'highlightreels'),
-    PETS_DIR: path.join(ROOT, 'static', 'pets'),
-};
+export const STATIC_DIR = path.join(ROOT, "static");
+export const MANIFEST_ID = path.join(ROOT, "static", "manifestId.txt");
+export const CHECKSUMS = path.join(ROOT, "static", "images-checksums.json");
+export const IMAGES_DIR = path.join(ROOT, "static", "panorama", "images");
+export const HIGHLIGHTS_DIR = path.join(ROOT, "static", "highlightreels");

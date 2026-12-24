@@ -5,24 +5,24 @@
  * The script builds the URL of each image without a Steam URL and saves it if it exists.
  * It doesn't use the market, so it can also find images that aren't market items.
  *
- * Local images that get a Steam URL are deleted and added to .gitignore.
+ * Local images that get a Steam URL are deleted.
  *
  * Run it by hand.
  *
- * Usage: node scripts/steam/hash-lookup.js
+ * Usage: node scripts/hash-lookup.js
  */
-const crypto = require('crypto');
-const fs = require('fs');
-const { setTimeout: delay } = require('timers/promises');
-const { cleanupLocalImages, isSteamUrl, loadImages, localPng, saveImages } = require('../../utils/images');
+import crypto from "node:crypto";
+import fs from "node:fs";
+import { setTimeout as delay } from "node:timers/promises";
+import { cleanupLocalImages, isSteamUrl, loadImages, localPng, saveImages } from "../utils/images.js";
 
-const CDN_URL = 'https://cdn.steamstatic.com/apps/730/icons';
+const CDN_URL = "https://cdn.steamstatic.com/apps/730/icons";
 const BATCH_SIZE = 5;
 const BATCH_DELAY = 100;
 
 async function urlExists(url) {
     try {
-        const response = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(10000) });
+        const response = await fetch(url, { method: "HEAD", signal: AbortSignal.timeout(10000) });
         return response.status === 200;
     } catch {
         return false;
@@ -32,7 +32,10 @@ async function urlExists(url) {
 async function findUrl(key) {
     if (!fs.existsSync(localPng(key))) return null;
 
-    const sha1 = crypto.createHash('sha1').update(fs.readFileSync(localPng(key))).digest('hex');
+    const sha1 = crypto
+        .createHash("sha1")
+        .update(fs.readFileSync(localPng(key)))
+        .digest("hex");
     const url = `${CDN_URL}/${key}.${sha1}.png`;
     return (await urlExists(url)) ? url : null;
 }
@@ -51,7 +54,7 @@ async function main() {
                 images[key] = url;
                 found++;
                 console.log(`Found ${key}`);
-            })
+            }),
         );
         await delay(BATCH_DELAY);
     }
