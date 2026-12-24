@@ -33,19 +33,13 @@ After that, the workflow commits the changes and starts the [CSGO-API](https://b
 
 ## Finding the Steam URLs {#steam-urls}
 
-Three scripts replace the GitHub URLs with Steam ones. They're run by hand, because Steam limits the requests from GitHub Actions.
-
-| Script | How it finds the URL |
-| --- | --- |
-| [`market-items.js`](https://github.com/ByMykel/counter-strike-image-tracker/blob/main/scripts/steam/market-items.js) | Asks the Steam Market for each item by its `market_hash_name`. The response has the Economy CDN image. |
-| [`inventory.js`](https://github.com/ByMykel/counter-strike-image-tracker/blob/main/scripts/steam/inventory.js) | Reads a public Steam inventory and uses the images of its items. It can also have coins, medals and default weapons, which aren't on the market. If a name has more than one image, it compares them with the current ones. It also replaces Static CDN URLs. With `--friends` it checks the inventories of the friends too. |
-| [`hash-lookup.js`](https://github.com/ByMykel/counter-strike-image-tracker/blob/main/scripts/steam/hash-lookup.js) | Static CDN URLs contain the SHA1 of the image, so it builds the URL from the local file and checks if it exists. It also works for images that aren't market items. |
+Static CDN URLs contain the SHA1 of the image. [`hash-lookup.js`](https://github.com/ByMykel/counter-strike-image-tracker/blob/main/scripts/steam/hash-lookup.js) builds the URL from the local file, checks if it exists, and replaces the GitHub URL with it.
 
 ```txt Static CDN URL
 https://cdn.steamstatic.com/apps/730/icons/{key}.{sha1}.png
 ```
 
-New items can take a while to get a Steam URL, and some images never get one. The [status page](status.html) lists the ones that are still missing.
+Economy CDN URLs are added later. New items can take a while to get a Steam URL, and some images never get one. The [status page](status.html) lists the ones that are still missing.
 
 ## Deleting local images {#local-images}
 

@@ -1,8 +1,8 @@
 /**
  * Adds the images extracted from the game to public/api/images.json.
  *
- * New images get a GitHub URL that points to the file in this repo. The scripts in
- * scripts/steam replace it later with a Steam URL.
+ * New images get a GitHub URL that points to the file in this repo. It is
+ * replaced later with a Steam URL.
  *
  * Images in .gitignore are skipped: they aren't in the repo, so a GitHub URL to them
  * would be broken. Existing entries with a broken URL like that are removed.

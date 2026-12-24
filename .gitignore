@@ -1,5 +1,6 @@
 node_modules/
 temp/
+scripts/local/
 
 static/panorama/images/econ/avatars/
 static/panorama/images/econ/characters/
