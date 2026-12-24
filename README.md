@@ -4,7 +4,7 @@
 
 A JSON file with all the Counter-Strike 2 item images.
 
-[Docs](https://bymykel.github.io/counter-strike-image-tracker/) · [Status](https://bymykel.github.io/counter-strike-image-tracker/status.html) · [Report an issue](https://github.com/ByMykel/counter-strike-image-tracker/issues)
+[Docs](https://bymykel.com/counter-strike-image-tracker/)
 
 <img src="static/pets/chicken_polish_blue_yellow.png" width="120" alt=""> <img src="static/pets/chicken_silkie_leopard.png" width="120" alt=""> <img src="static/pets/chicken_catalan_yellow_red_gradient.png" width="120" alt=""> <img src="static/pets/chicken_polish_green_with_red_head.png" width="120" alt=""> <img src="static/pets/chicken_silkie_splash.png" width="120" alt="">
 
@@ -42,7 +42,7 @@ Sticker keys ending in `_1355_37` are sticker slabs.
 
 ## URLs
 
-New images are hosted in this repo first, and their URL is replaced with the Steam one when it's available. The [status page](https://bymykel.github.io/counter-strike-image-tracker/status.html) lists the ones still on GitHub, and [How it works](https://bymykel.github.io/counter-strike-image-tracker/how-it-works.html) explains the process.
+New images are hosted in this repo first, and their URL is replaced with the Steam one when it's available. [How it works](https://bymykel.com/counter-strike-image-tracker/how-it-works.html) explains the process.
 
 | Type | Host | What it is |
 | --- | --- | --- |
@@ -52,16 +52,16 @@ New images are hosted in this repo first, and their URL is replaced with the Ste
 
 The value is `null` when there is no image available yet.
 
-Economy CDN images can be [resized](https://bymykel.github.io/counter-strike-image-tracker/#resizing) by adding a size at the end of the URL, for example `/360x360`.
+Economy CDN images can be [resized](https://bymykel.com/counter-strike-image-tracker/#resizing) by adding a size at the end of the URL, for example `/360x360`.
 
 ## Other images
 
 The repo also has some images that aren't part of `images.json`:
 
-- [Highlight thumbnails](https://bymykel.github.io/counter-strike-image-tracker/highlights.html) for the Souvenir Highlight videos
-- [Pet renders](https://bymykel.github.io/counter-strike-image-tracker/pet-renders.html), because the game has no images for the chickens
+- [Highlight thumbnails](https://bymykel.com/counter-strike-image-tracker/highlights.html) for the Souvenir Highlight videos
+- [Pet renders](https://bymykel.com/counter-strike-image-tracker/pet-renders.html), because the game has no images for the chickens
 
-For the rest of the item data (names, rarities, collections), see [CSGO-API](https://bymykel.github.io/CSGO-API/), which already includes these images.
+For the rest of the item data (names, rarities, collections), see [CSGO-API](https://bymykel.com/CSGO-API/), which already includes these images.
 
 ## License
 

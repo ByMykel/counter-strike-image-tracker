@@ -3,7 +3,7 @@
 > A JSON file with all the Counter-Strike 2 item images.
 
 - File: https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/public/api/images.json
-- Docs: https://bymykel.github.io/counter-strike-image-tracker/
+- Docs: https://bymykel.com/counter-strike-image-tracker/
 - Source: https://github.com/ByMykel/counter-strike-image-tracker
 
 The file is around 9 MB, so cache it instead of fetching it on every request.
@@ -68,10 +68,10 @@ This doesn't work with Static CDN or GitHub URLs.
 ## How it works
 
 1. [counter-strike-file-tracker](https://github.com/ByMykel/counter-strike-file-tracker) checks Steam for new versions of the game and starts the workflow in this repo when the manifest ID changes.
-2. The workflow reads `pak01_dir.vpk`, downloads the archives with item images whose hash changed, and extracts the images with Source2Viewer.
+2. `steam-game-files` (https://github.com/ByMykel/steam-game-files) downloads the images from Steam and saves them in `static`. The checksum of each image is in `static/images-checksums.json`, so it only downloads the ones that are new or changed. The version of the game is in `static/manifestId.txt`, and the images left out are in `data/ignored-images.json`.
 3. New images are added to `images.json` with a GitHub URL. The key is the file path without `panorama/images/` and the ending: `panorama/images/econ/stickers/cologne2014/titan_holo_png.vtex_c` is `econ/stickers/cologne2014/titan_holo`.
 4. `hash-lookup.js` replaces GitHub URLs with Static CDN ones: it builds `https://cdn.steamstatic.com/apps/730/icons/{key}.{sha1}.png` from the local file and checks if it exists. Economy CDN URLs are added later.
-5. Images with a Steam URL are deleted from the repo and added to `.gitignore`.
+5. Images with a Steam URL are deleted from the repo.
 
 ## Highlight thumbnails
 
@@ -95,4 +95,4 @@ File names: https://github.com/ByMykel/counter-strike-image-tracker/tree/main/st
 
 ## Item data
 
-For names, rarities, collections and the rest of the item data, see CSGO-API, which already includes these images: https://bymykel.github.io/CSGO-API/llms.txt
+For names, rarities, collections and the rest of the item data, see CSGO-API, which already includes these images: https://bymykel.com/CSGO-API/llms.txt

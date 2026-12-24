@@ -13,7 +13,7 @@ https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/stat
 
 `ww` is the English version and `cn` the Chinese one.
 
-The `ww` thumbnails are also included in [CSGO-API highlights](https://bymykel.github.io/CSGO-API/highlights.html).
+The `ww` thumbnails are also included in [CSGO-API highlights](https://bymykel.com/CSGO-API/highlights.html).
 
 ## Majors {#majors}
 

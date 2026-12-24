@@ -3,13 +3,6 @@ title: Quick start
 description: A JSON file with all the Counter-Strike 2 item images.
 ---
 
-```stats
-Images: {{total}}
-Stickers: {{stickers}}
-Skins: {{default_generated}}
-On Steam CDN: {{coverage}}
-```
-
 ## Get the file {#get-the-file}
 
 ```txt URL
@@ -42,13 +35,13 @@ Sticker keys ending in `_1355_37` are sticker slabs.
 
 ## URLs {#urls}
 
-New images are hosted in this repo first, and their URL is replaced with the Steam one when it's available. The [status page](status.html) lists the ones still on GitHub, and [How it works](how-it-works.html) explains the process.
+New images are hosted in this repo first, and their URL is replaced with the Steam one when it's available. [How it works](how-it-works.html) explains the process.
 
-| Type | What it is | Images |
-| --- | --- | ---: |
-| Economy CDN | Image used by the Steam Market. Preferred over the other two.<div class="shape">community.akamai.steamstatic.com/economy/image/...</div> | {{economy}} |
-| Static CDN | Steam icon URL, built from the hash of the game file.<div class="shape">cdn.steamstatic.com/apps/730/icons/...</div> | {{static}} |
-| Raw GitHub | Image hosted in this repo.<div class="shape">raw.githubusercontent.com/ByMykel/...</div> | {{raw}} |
+| Type | What it is |
+| --- | --- |
+| Economy CDN | Image used by the Steam Market. Preferred over the other two.<div class="shape">community.akamai.steamstatic.com/economy/image/...</div> |
+| Static CDN | Steam icon URL, built from the hash of the game file.<div class="shape">cdn.steamstatic.com/apps/730/icons/...</div> |
+| Raw GitHub | Image hosted in this repo.<div class="shape">raw.githubusercontent.com/ByMykel/...</div> |
 
 The value is `null` when there is no image available yet.
 
@@ -77,7 +70,7 @@ The repo also has some images that aren't part of `images.json`:
 - [Highlight thumbnails](highlights.html) for the Souvenir Highlight videos
 - [Pet renders](pet-renders.html), because the game has no images for the chickens
 
-For the rest of the item data (names, rarities, collections), see [CSGO-API](https://bymykel.github.io/CSGO-API/), which already includes these images.
+For the rest of the item data (names, rarities, collections), see [CSGO-API](https://bymykel.com/CSGO-API/), which already includes these images.
 
 ## Working with LLMs {#llms}
 
