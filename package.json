@@ -11,6 +11,6 @@
         "steam-game-files": "^0.2.0"
     },
     "devDependencies": {
-        "@types/node": "^24.19.5"
+        "@types/node": "^26.6.12"
     }
 }
