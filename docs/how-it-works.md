@@ -31,7 +31,7 @@ static/panorama/images/econ/stickers/cologne2014/titan_holo_png.png
 econ/stickers/cologne2014/titan_holo
 ```
 
-After that, the workflow commits the changes and starts the [CSGO-API](https://bymykel.com/CSGO-API/) update.
+After that, the workflow [looks for the Steam URLs](#steam-urls), commits the changes and starts the [CSGO-API](https://bymykel.com/CSGO-API/) update.
 
 ## Finding the Steam URLs {#steam-urls}
 

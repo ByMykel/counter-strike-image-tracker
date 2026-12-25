@@ -36,6 +36,9 @@ jobs:
           STEAM_USERNAME: ${{ secrets.USERNAME }}
           STEAM_PASSWORD: ${{ secrets.PASSWORD }}
 
+      - name: Find Steam URLs
+        run: node scripts/hash-lookup.ts
+
       - name: Commit changes
         id: commit
         uses: stefanzweifel/git-auto-commit-action@v7
