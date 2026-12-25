@@ -8,23 +8,6 @@
 
 The file is around 9 MB, so cache it instead of fetching it on every request.
 
-## Usage
-
-```js
-const res = await fetch("https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/public/api/images.json");
-const images = await res.json();
-
-const url = images["econ/stickers/cologne2014/titan_holo"];
-```
-
-```python
-import requests
-
-images = requests.get("https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/public/api/images.json").json()
-
-url = images["econ/stickers/cologne2014/titan_holo"]
-```
-
 ## Keys
 
 The file is a flat object. Each key is the item's `image_inventory` value from the game files, without a file extension. Each value is the image URL, or `null` when there is no image available yet.
@@ -70,7 +53,7 @@ This doesn't work with Static CDN or GitHub URLs.
 1. [counter-strike-file-tracker](https://github.com/ByMykel/counter-strike-file-tracker) checks Steam for new versions of the game and starts the workflow in this repo when the manifest ID changes.
 2. `steam-game-files` (https://github.com/ByMykel/steam-game-files) downloads the images from Steam and saves them in `static`. The checksum of each image is in `static/images-checksums.json`, so it only downloads the ones that are new or changed. The version of the game is in `static/manifestId.txt`, and the images left out are in `data/ignored-images.json`.
 3. New images are added to `images.json` with a GitHub URL. The key is the file path without `panorama/images/` and the ending: `panorama/images/econ/stickers/cologne2014/titan_holo_png.vtex_c` is `econ/stickers/cologne2014/titan_holo`.
-4. `hash-lookup.ts` replaces GitHub URLs with Static CDN ones: it builds `https://cdn.steamstatic.com/apps/730/icons/{key}.{sha1}.png` from the local file and checks if it exists. Economy CDN URLs are added later.
+4. `hash-lookup.ts` runs after that and replaces GitHub URLs with Static CDN ones: it builds `https://cdn.steamstatic.com/apps/730/icons/{key}.{sha1}.png` from the local file and checks if it exists. Economy CDN URLs are added later.
 5. Images with a Steam URL are deleted from the repo.
 
 ## Highlight thumbnails
