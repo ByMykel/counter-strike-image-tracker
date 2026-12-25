@@ -3,8 +3,8 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "download-images": "node download-images.js",
-        "hash-lookup": "node scripts/hash-lookup.js",
+        "download-images": "node download-images.ts",
+        "hash-lookup": "node scripts/hash-lookup.ts",
         "docs": "npx --yes github:ByMykel/littledocs build docs"
     },
     "dependencies": {

@@ -30,7 +30,7 @@ jobs:
 
       - name: Download images
         run: |
-          node download-images.js
+          node download-images.ts
           echo "MANIFEST_ID=$(cat static/manifestId.txt)" >> "$GITHUB_ENV"
         env:
           STEAM_USERNAME: ${{ secrets.USERNAME }}

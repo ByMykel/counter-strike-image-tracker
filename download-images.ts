@@ -11,54 +11,62 @@
  *
  * Runs in the workflow on every game update.
  *
- * Usage: node download-images.js
+ * Usage: node download-images.ts
  */
 import fs from "node:fs";
 import path from "node:path";
 import { downloadImages } from "steam-game-files";
-import { IMAGES_RAW_URL, cleanupLocalImages, isGitHubUrl, loadImages, saveImages } from "./utils/images.js";
-import { ignoredImages, isIgnored } from "./utils/ignored.js";
-import { CHECKSUMS, DEFAULT_GENERATED_JSON, IMAGES_DIR, MANIFEST_ID, STATIC_DIR } from "./utils/paths.js";
+import {
+    cleanupLocalImages,
+    isRepoUrl,
+    loadImages,
+    localFile,
+    repoUrl,
+    saveImages,
+    type Images,
+} from "./utils/images.ts";
+import { ignoredImages, isIgnored } from "./utils/ignored.ts";
+import { CHECKSUMS, DEFAULT_GENERATED_JSON, IMAGES_DIR, MANIFEST_ID, STATIC_DIR } from "./utils/paths.ts";
 
 const GAME_DIR = "panorama/images/";
 
-// The library saves tag.png, but the URLs of this repo have always been tag_png.png
-const getRepoName = file => file.replace(/\.png$/, "_png.png");
-const getKey = file => file.replace(/\.(png|svg)$/, "");
+const getKey = (file: string) => file.replace(/\.(png|svg)$/, "");
+const getType = (file: string) => (file.endsWith(".svg") ? "svg" : "png");
 
-function renameImages(files) {
+// The library saves tag.png, and in this repo it's tag_png.png
+function renameImages(files: string[]) {
     for (const file of files) {
-        fs.renameSync(path.join(IMAGES_DIR, file), path.join(IMAGES_DIR, getRepoName(file)));
+        fs.renameSync(path.join(IMAGES_DIR, file), localFile(getKey(file), getType(file)));
     }
 }
 
-function removeIgnored(images) {
+function removeIgnored(images: Images) {
     for (const [key, url] of Object.entries(images)) {
-        if (!isGitHubUrl(url) || !isIgnored(key)) continue;
+        if (!isRepoUrl(url) || !isIgnored(key)) continue;
         delete images[key];
-        fs.rmSync(path.join(IMAGES_DIR, url.replace(IMAGES_RAW_URL, "")), { force: true });
+        fs.rmSync(localFile(key, getType(url)), { force: true });
         console.log(`Removed ${key}`);
     }
 }
 
 // Some sets have an SVG and a PNG with the same key, and the SVG is the one used
-function addNewImages(images, files) {
-    const isPng = file => file.endsWith(".png");
-    for (const file of files.toSorted((a, b) => isPng(a) - isPng(b))) {
+function addNewImages(images: Images, files: string[]) {
+    const isPng = (file: string) => file.endsWith(".png");
+    for (const file of files.toSorted((a, b) => Number(isPng(a)) - Number(isPng(b)))) {
         const key = getKey(file);
         if (images[key]) continue;
-        images[key] = `${IMAGES_RAW_URL}${getRepoName(file)}`;
+        images[key] = repoUrl(key, getType(file));
         console.log(`Added ${key}`);
     }
 }
 
 // CSGO-API uses this list. Names are never removed
 function updateDefaultGenerated() {
-    const saved = JSON.parse(fs.readFileSync(DEFAULT_GENERATED_JSON, "utf8"));
+    const saved: string[] = JSON.parse(fs.readFileSync(DEFAULT_GENERATED_JSON, "utf8"));
     const folder = `${GAME_DIR}econ/default_generated/`;
     const inGame = Object.keys(JSON.parse(fs.readFileSync(CHECKSUMS, "utf8")).images)
         .filter(file => file.startsWith(folder))
-        .map(file => getRepoName(file.slice(folder.length)));
+        .map(file => file.slice(folder.length).replace(/\.png$/, "_png.png"));
     const names = [...new Set([...saved, ...inGame])].sort();
 
     fs.writeFileSync(DEFAULT_GENERATED_JSON, JSON.stringify(names, null, 2));
@@ -83,7 +91,7 @@ async function main() {
     removeIgnored(images);
     addNewImages(images, files);
     saveImages(images);
-    cleanupLocalImages();
+    cleanupLocalImages(images);
     updateDefaultGenerated();
     console.log(`${Object.keys(images).length} images in total`);
 }

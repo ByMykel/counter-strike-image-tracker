@@ -35,7 +35,7 @@ After that, the workflow commits the changes and starts the [CSGO-API](https://b
 
 ## Finding the Steam URLs {#steam-urls}
 
-Static CDN URLs contain the SHA1 of the image. [`hash-lookup.js`](https://github.com/ByMykel/counter-strike-image-tracker/blob/main/scripts/hash-lookup.js) builds the URL from the local file, checks if it exists, and replaces the GitHub URL with it.
+Static CDN URLs contain the SHA1 of the image. [`hash-lookup.ts`](https://github.com/ByMykel/counter-strike-image-tracker/blob/main/scripts/hash-lookup.ts) builds the URL from the local file, checks if it exists, and replaces the GitHub URL with it.
 
 ```txt Static CDN URL
 https://cdn.steamstatic.com/apps/730/icons/{key}.{sha1}.png
