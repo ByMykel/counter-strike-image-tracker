@@ -46,7 +46,7 @@ Economy CDN URLs are added later. New items can take a while to get a Steam URL,
 
 Once an image has a Steam URL, its file is deleted, so the repo only keeps the images without one. If Valve changes the image, it keeps its Steam URL.
 
-After that, the workflow commits the changes as `manifest <id>`.
+After that, the workflow commits the changes as `chore: update images (manifest <id>)`.
 
 ## Other repos {#other-repos}
 

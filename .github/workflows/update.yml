@@ -43,7 +43,7 @@ jobs:
         id: commit
         uses: stefanzweifel/git-auto-commit-action@v7
         with:
-          commit_message: "manifest ${{ env.MANIFEST_ID }}"
+          commit_message: "chore: update images (manifest ${{ env.MANIFEST_ID }})"
 
       # Always, as the files of the game can change without new images
       - name: Update CSGO-API
