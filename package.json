@@ -8,9 +8,9 @@
         "docs": "npx --yes github:ByMykel/littledocs build docs"
     },
     "dependencies": {
-        "ffmpeg-static": "^5.3.0",
-        "fluent-ffmpeg": "^2.1.3",
-        "steam-game-files": "github:ByMykel/steam-game-files",
-        "steamcommunity": "^3.50.3"
+        "steam-game-files": "github:ByMykel/steam-game-files"
+    },
+    "devDependencies": {
+        "@types/node": "^24.19.5"
     }
 }

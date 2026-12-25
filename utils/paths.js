@@ -11,4 +11,3 @@ export const STATIC_DIR = path.join(ROOT, "static");
 export const MANIFEST_ID = path.join(ROOT, "static", "manifestId.txt");
 export const CHECKSUMS = path.join(ROOT, "static", "images-checksums.json");
 export const IMAGES_DIR = path.join(ROOT, "static", "panorama", "images");
-export const HIGHLIGHTS_DIR = path.join(ROOT, "static", "highlightreels");
